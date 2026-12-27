@@ -8,7 +8,7 @@ gleichverteilte beschriftete Baum anderer Demos: dieselbe Wortmarke, andere Vert
   Je Stufe h eine Faltung; sie läuft per FFT (numpy). Für n bis 4 000 live in unter einer Sekunde, bis 131 072 in `tools/sbg_make_tables.py` eingefroren.
   Bei N = 2^19 verfälscht Rauschen der FFT die Streuung (gemessen in der Vormessung), darum endet die Tabelle bei 131 072.
 * Vergleichsgrößen: optimale Tiefensumme (vollständiger Baum) Summe floor(log2 k); größter AVL-Baum (Mindestknotenzahl N(h) = N(h-1) + N(h-2) + 1);
-  Rot-Schwarz-Schranke 2 log2(n+1) - 1 in Kanten der Knoten (aus der Literatur, Lesestufe G; die Demo prüft sie nur an Instanzen)."""
+  Rot-Schwarz-Schranke 2 log2(n+1) - 1 in Kanten der Knoten (Demaine und Leiserson, MIT 6.046J, Vorlesung 10; die Demo prüft sie nur an Instanzen)."""
 
 import math
 from fractions import Fraction
@@ -80,7 +80,7 @@ def avl_max_height(n: int) -> int:
 
 
 def rb_height_bound(n: int) -> float:
-    """Schranke der Höhe (Kanten der Knoten) eines Rot-Schwarz-Baums: 2 log2(n+1) - 1. Aus der Literatur (Lesestufe G), hier nur an Instanzen geprüft."""
+    """Schranke der Höhe (Kanten der Knoten) eines Rot-Schwarz-Baums: 2 log2(n+1) - 1. Nach Demaine und Leiserson (MIT 6.046J, Vorlesung 10), hier nur an Instanzen geprüft."""
     return 2.0 * math.log2(n + 1) - 1.0
 
 

@@ -23,7 +23,7 @@ Kundennummern werden in der Reihenfolge ihrer Anlage vergeben, also aufsteigend.
 * **Experiment 2 (wie viel Zufall):** n = 2000, aufsteigende Folge mit s zufälligen Vertauschungen oder in Blöcken, innen gemischt; naiver Baum, **100 Folgen je Zelle**, Mittel ± Standardfehler; Treap als Kontrolle (8 Folgen).
 * **Experiment 3 (mittlere Tiefe gut, Höhe schlecht):** die Höhenverteilung des Zufallsbaums **exakt** aus der Rekursion P(H_m ≤ h) = (1/m) Σ P(H_{k−1} ≤ h−1) P(H_{m−k} ≤ h−1) (schnelle Fourier-Transformation), für alle n bis 131072 in einem Lauf; Gegenprobe live bis n = 3000 mit 100 zufälligen Folgen (zweites Verfahren: Cartesian Tree der Einfügezeitpunkte) und dem Quicksort-Vergleich.
 * **Experiment 4 (Zugriffsmuster):** n = 1023; Zipf mit Exponent 0; 0,5; 1; 1,5; 2 (ganzzahlige Potenzen und Quadratwurzel, kein C-Potenzieren), aufsteigende Rundläufe, zeitliche Nähe (Wahrscheinlichkeit q, Fenster w). Splay: Warmlauf 30 n Zugriffe, Messung 60000 Zugriffe in 10 Blöcken; **immer in beiden Einheiten** (Vergleiche, Rotationen). AVL: Baum aus zufälliger Einfügefolge, Mittel über 10 Folgen, keine Rotation beim Zugriff. Das Optimum kennt die Häufigkeiten, nicht die Reihenfolge der Zugriffe.
-* **Experiment 5 (Löschen):** je Runde ein zufälliger vorhandener Schlüssel gelöscht und ein neuer eingefügt (n bleibt); Regeln: immer Nachfolger (Hibbard), Münzwurf Nachfolger/Vorgänger, Treap (Rotieren nach unten); n = 64 (40 Folgen), 128 (24), 256 (16), 512 (8); Referenz ist der exakte Zufallsbaum 2 (1 + 1/n) H_n − 4.
+* **Experiment 5 (Löschen):** je Runde ein zufälliger vorhandener Schlüssel gelöscht und ein neuer eingefügt (n bleibt); Regeln: immer Nachfolger (Hibbards Löschen mit Knuths Änderung: hat der Knoten nur ein Kind, rückt es nach; nach Culberson und Evans 1994), Münzwurf Nachfolger/Vorgänger, Treap (Rotieren nach unten); n = 64 (40 Folgen), 128 (24), 256 (16), 512 (8); Referenz ist der exakte Zufallsbaum 2 (1 + 1/n) H_n − 4.
 * **Zufall:** SplitMix64 mit eigenem Zufalls-Seed je Zweck (Reihenfolgen, Treap-Prioritäten, Zuordnung Rang → Schlüssel, Zugriffsfolgen, Löschläufe); die eingefrorenen Tabellen hängen an festen Werten, nicht am Regler. Summen laufen von links nach rechts: die Zahlen sind auf Windows und Linux bitgleich.
 
 ## Befunde (gemessen, keine Behauptungen)
@@ -48,7 +48,7 @@ Alle Werte mit den festen Zufalls-Seeds der Tabellen (`data/sbg_tables.json`, Er
 | Zufallsbaum, n = 100 / 1000 / 10000 / 100000: erwartete Höhe (exakt) | 12,29 / 21,04 / 30,22 / 39,60 (Streuung 1,59 / 1,91 / 2,08 / 2,18) |
 | Dieselben n: optimale Höhe; größter AVL-Baum | 6 / 9 / 13 / 16; 8 / 13 / 17 / 22 |
 | Zufallsbaum: mittlere Tiefe ÷ optimale (Wurzel 0) | 1,35 / 1,38 / 1,37 / 1,37 (n = 131072: 1,38); mit Vergleichen (Tiefe + 1): 1,29 (n = 100) bis 1,36 (n = 131072) |
-| Höhe ÷ (4,311 ln n) bei n = 1000 und n = 100000 | 0,71 und 0,80 (4,311 aus der Literatur, Lesestufe S) |
+| Höhe ÷ (4,311 ln n) bei n = 1000 und n = 100000 | 0,71 und 0,80 (4,311 nach Devroye 1987) |
 | Quicksort (erstes Element als Pivot) | Vergleiche = Summe der Tiefen des Suchbaums derselben Folge, an 40 Folgen geprüft; Erwartung 2 (n + 1) H_n − 4 n |
 | Zipf s = 1, n = 1023 (Vergleiche je Zugriff) | Optimum 5,95 (Band über 20 Zuordnungen 5,58 bis 6,08), AVL 9,14, Splay 8,76 und dazu 7,76 Rotationen (zusammen 16,52) |
 | Gleichverteilt (s = 0), n = 1023 | Optimum 9,01, AVL 9,26, Splay 12,46 und 11,46 Rotationen |
@@ -56,12 +56,12 @@ Alle Werte mit den festen Zufalls-Seeds der Tabellen (`data/sbg_tables.json`, Er
 | Aufsteigende Rundläufe, n = 1023 | erste Runde Splay 3,49 Vergleiche, danach 5,37 und 4,37 Rotationen (zusammen 9,74) gegen AVL 9,26 |
 | Zeitliche Nähe q = 0,9, w = 8, n = 1023 | Splay 4,13 und 3,13 Rotationen (zusammen 7,26) gegen AVL 9,26 und Optimum 8,78 |
 | Zählung über die 10 Zugriffsmuster | Splay unter AVL in 7 (nur Vergleiche), in 4 (Vergleiche + Rotationen) |
-| Löschen, immer Nachfolger, nach 16 n² Runden (n = 64) bzw. 8 n² (128, 256) bzw. 4 n² (512): mittlere Tiefe ± Standardfehler | 5,35 ± 0,05 (exakt 5,64); 6,69 ± 0,08 (6,95); 8,68 ± 0,14 (8,30); 11,35 ± 0,31 (9,66) |
+| Löschen, immer Nachfolger, nach 16 n² Runden (n = 64, 128) bzw. 8 n² (256) bzw. 4 n² (512): mittlere Tiefe ± Standardfehler | 5,35 ± 0,05 (exakt 5,64); 6,69 ± 0,08 (6,95); 8,68 ± 0,14 (8,30); 11,35 ± 0,31 (9,66) |
 | Dasselbe als Abstand zum exakten Zufallsbaum, Basis: Zufallsbaum | −5,0 %; −3,7 %; +4,6 %; +17,5 % |
 | Löschen, Münzwurf, derselbe Zeitpunkt | 5,01; 6,14; 7,23; 8,33: in allen vier Größen 11 bis 14 % unter dem Zufallsbaum |
 | Löschen, Treap (Kontrolle) | 5,67; 6,78; 8,15; 9,67: um höchstens 3 % neben dem Zufallsbaum |
 
-**Lesart.** (1) Bei zufälliger Folge ist der naive Baum bei der mittleren Tiefe nicht schlechter als der Zufallsbaum (12,25 gegen 12,36), liegt aber rund ein Drittel über AVL und Rot-Schwarz (9,22 und 9,27); bei der Höhe liegt er doppelt so hoch: 24 gegen 12 (AVL), alles bei n = 2000. (2) Bei aufsteigender Folge wird er zum Pfad; Rot-Schwarz ist dann **nicht** gleich AVL, und die Höhe hängt am Verfahren (18, 15 oder 10 bei n = 2000). (3) Ein paar Vertauschungen genügen nicht: bei s = 400 liegt der naive Baum noch +93 % über dem Zufallsbaum, bei s = n (2000) +5 %; dazwischen ist nichts gemessen. (4) Splay lernt Zugriffshäufigkeiten (Zipf, zeitliche Nähe) und liegt bei stark ungleichen Häufigkeiten (Zipf ab s = 1, zeitliche Nähe) in Vergleichen unter AVL, bei gleichen und schwach ungleichen (s = 0 und 0,5) darüber, zahlt aber bei jedem Zugriff Rotationen: in Vergleichen + Rotationen ist der Vorsprung kleiner oder weg. (5) Beim Löschen hängt das Vorzeichen an der Größe und der Regel.
+**Lesart.** (1) Bei zufälliger Folge ist der naive Baum bei der mittleren Tiefe nicht schlechter als der Zufallsbaum (12,25 gegen 12,36), liegt aber rund ein Drittel über AVL und Rot-Schwarz (9,22 und 9,27); bei der Höhe liegt er doppelt so hoch: 24 gegen 12 (AVL), alles bei n = 2000. (2) Bei aufsteigender Folge wird er zum Pfad; Rot-Schwarz ist dann **nicht** gleich AVL, und die Höhe hängt am Verfahren (18, 15 oder 10 bei n = 2000). (3) Ein paar Vertauschungen genügen nicht: bei s = 400 liegt der naive Baum noch +93 % über dem Zufallsbaum, bei s = n (2000) +5 %; dazwischen ist nichts gemessen. (4) Splay lernt Zugriffshäufigkeiten (Zipf, zeitliche Nähe) und liegt bei stark ungleichen Häufigkeiten (Zipf ab s = 1, zeitliche Nähe) in Vergleichen unter AVL, bei Zipf s = 0 und 0,5 (gleiche und schwach ungleiche Häufigkeiten) darüber; bei aufsteigenden Rundläufen, wo ebenfalls jeder Schlüssel gleich oft vorkommt, liegt Splay dagegen unter AVL (5,37 gegen 9,26). Splay zahlt aber bei jedem Zugriff Rotationen: in Vergleichen + Rotationen ist der Vorsprung kleiner oder weg. (5) Beim Löschen hängt das Vorzeichen an der Größe und der Regel.
 
 ## Befunde und Korrekturen
 
@@ -90,7 +90,7 @@ Abweichungen von der Planung, die vor dem Bau stand (alles neu gemessen, anderer
 * Experiment 4 misst n = 1023 mit einer Zuordnung je Exponent und einer Folge je Muster; das Band des Optimums über 20 Zuordnungen zeigt, wie viel die Zuordnung ausmacht.
 
 **Bekannte Probleme und Unsicherheiten**
-* Die Höhenkonstanten 4,311 und 1,953 (Devroye und Reed), die Schranke 2 log₂(n+1) − 1 für Rot-Schwarz und das Zugriffslemma des Splay-Baums stammen aus Kurzfassungen und Suchtreffern (Lesestufe S bzw. G), nicht aus den Originalen; geprüft sind sie nur an Instanzen.
+* Quellen der Literaturwerte: 4,311 nach Devroye 1987 (Einleitung gelesen); die zweite Höhenkonstante 1,953 nach Reed, zitiert nach Morin, *Open Data Structures*, 7.3; die Schranke 2 log₂(n+1) − 1 für Rot-Schwarz nach Demaine und Leiserson, MIT 6.046J, Vorlesung 10; das Zugriffslemma nach Sleator und Tarjan 1985. Die Demo prüft diese Werte und Schranken nur an Instanzen. <!-- lint-ok: dezimalpunkt -->
 * Die Anzeige auf dem Telefon und die Bedienung per Mausklick im Browser sind nicht getestet (nur Streamlit-AppTest); Linux wird erst von der CI geprüft.
 
 ## Verifikation

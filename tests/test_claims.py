@@ -162,7 +162,7 @@ def test_height_share_of_the_literature_constant():
     ex = T["exact"]
     row1 = ev.exact_row(T, 1000)
     row2 = ev.exact_row(T, 100000)
-    has(f"{de(row1['share_of_alpha'], 2)} und {de(row2['share_of_alpha'], 2)} (4,311 aus der Literatur, Lesestufe S)")
+    has(f"{de(row1['share_of_alpha'], 2)} und {de(row2['share_of_alpha'], 2)} (4,311 nach Devroye 1987)")
     assert ex["n"].index(1000) >= 0
 
 
@@ -218,7 +218,7 @@ def test_delete_fixed_successor_rule_numbers():
 def test_delete_marks_match_the_readme_statement_about_when_the_numbers_are_taken():
     b = {n: DEL[str(n)] for n in (64, 128, 256, 512)}
     assert b[64]["faktoren"][-1] == 16 and b[128]["faktoren"][-1] == 16 and b[256]["faktoren"][-1] == 8 and b[512]["faktoren"][-1] == 4
-    has("nach 16 n² Runden (n = 64) bzw. 8 n² (128, 256) bzw. 4 n² (512)")
+    has("nach 16 n² Runden (n = 64, 128) bzw. 8 n² (256) bzw. 4 n² (512)")
 
 
 def test_delete_coin_flip_and_treap_numbers():

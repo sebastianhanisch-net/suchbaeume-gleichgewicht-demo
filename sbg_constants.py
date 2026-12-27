@@ -44,7 +44,7 @@ N_EXACT_OPTIONS = (10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000, 131072)
 CURVE_N = (10, 14, 20, 30, 45, 70, 100, 150, 220, 330, 500, 700, 1000, 1500, 2200, 3300, 5000, 7000, 10000, 15000, 22000, 33000, 50000, 70000, 100000, 131072)
 N_MC_MAX = 3000                     # Monte Carlo (100 Bäume) und exaktes Histogramm live bis hierher
 MC_TREES = 100
-LITERATUR_ALPHA = 4.311             # Höhe ~ alpha ln n - beta ln ln n (Reed 2003, Devroye; Lesestufe S: Suchtreffer, nicht am Original gelesen)
+LITERATUR_ALPHA = 4.311             # Höhe ~ alpha ln n - beta ln ln n (Devroye 1987; Reed, zitiert nach Morin)
 LITERATUR_BETA = 1.953
 
 # --- Experiment 4: Zugriffsmuster ---------------------------------------------------------------------------------------------------------
@@ -128,7 +128,7 @@ PRESET_HELP = {
     "Rot-Schwarz: zwei Verfahren": "Dieselbe aufsteigende Folge, Rot-Schwarz nach Okasaki gezeichnet; die Tabelle zeigt auch das Lehrbuchverfahren: die Formen unterscheiden sich.",
     "Zufallsbaum mit n = 100 000": "Experiment 3 bei n = 100 000: exakte mittlere Tiefe und Höhe des Suchbaums aus zufälliger Einfügefolge.",
     "Zugriffe nach Zipf s = 1": "Experiment 4: Zugriffshäufigkeiten nach Zipf mit Exponent 1, n = 1 023 Schlüssel; Splay gegen AVL gegen das Knuth-Optimum, jeweils in Vergleichen und Rotationen.",
-    "Löschen: immer Nachfolger (n = 512)": "Experiment 5: Hibbard-Löschen mit fester Nachfolger-Regel bei n = 512: die mittlere Tiefe liegt über dem Zufallsbaum.",
+    "Löschen: immer Nachfolger (n = 512)": "Experiment 5: Löschen mit fester Nachfolger-Regel bei n = 512: die mittlere Tiefe liegt über dem Zufallsbaum.",
     "Löschen: Münzwurf (n = 256)": "Experiment 5: Nachfolger oder Vorgänger je mit Wahrscheinlichkeit 1/2 bei n = 256: der Baum wird flacher als der Zufallsbaum.",
     "Löschen bei n = 64": "Experiment 5 bei kleinem Baum (n = 64): die Nachfolger-Regel liegt dort unter dem Zufallsbaum, mit dem umgekehrten Vorzeichen wie bei n = 512.",
     "Löschen: Treap (Kontrolle, n = 256)": "Experiment 5: der Treap bleibt per Konstruktion ein Zufallsbaum; ein Fall ohne Effekt, zugleich die Kontrolle der Messung.",

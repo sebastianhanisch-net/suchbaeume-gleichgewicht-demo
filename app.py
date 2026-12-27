@@ -247,7 +247,7 @@ e4.metric("Größter AVL-Baum", str(row3["avl_max_height"]))
 st.plotly_chart(V.build_exact(T), width="stretch", key="exact_chart")
 _show(ev.verdict_exact(row3))
 st.caption(
-    f"Höhe ÷ ln n = {de(row3['height_over_ln_n'], 2)} bei n = {int(n_exact)}, das sind {de(row3['share_of_alpha'], 2)} von α = {de(C.LITERATUR_ALPHA, 3)} (α aus der Literatur, Lesestufe S: nur Suchtreffer; der Rest der Formel α ln n − β ln ln n + O(1) ist hier groß)."
+    f"Höhe ÷ ln n = {de(row3['height_over_ln_n'], 2)} bei n = {int(n_exact)}, das sind {de(row3['share_of_alpha'], 2)} von α = {de(C.LITERATUR_ALPHA, 3)} (α nach Devroye 1987; der Rest der Formel α ln n − β ln ln n + O(1) ist hier groß)."
 )
 if int(n_exact) <= C.N_MC_MAX:
     with st.spinner("Rechnet die exakte Verteilung und 100 zufällige Bäume …"):

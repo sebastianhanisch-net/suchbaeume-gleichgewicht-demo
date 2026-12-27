@@ -1,11 +1,11 @@
 """Löschen als benannte Falle: bleibt ein zufälliger Suchbaum zufällig, wenn man Schlüssel löscht und neue einfügt?
 
 Ablauf einer Runde: einen gleichverteilt gewählten vorhandenen Schlüssel löschen, einen neuen gleichverteilten Schlüssel (Gleitkommazahl in [0, 1)) einfügen; n bleibt konstant.
-Anfang: n zufällige Schlüssel in zufälliger Reihenfolge, also ein Zufallsbaum. Löschregeln: „nachfolger“ (Hibbard: ein Knoten mit zwei Kindern wird immer durch seinen Nachfolger
-ersetzt), „muenzwurf“ (Nachfolger oder Vorgänger je mit Wahrscheinlichkeit 1/2), „treap“ (Rotieren nach unten; jedes Einfügen bekommt eine frische Priorität).
+Anfang: n zufällige Schlüssel in zufälliger Reihenfolge, also ein Zufallsbaum. Löschregeln: „nachfolger“ (Hibbard mit Knuths Änderung: ein Knoten mit zwei Kindern wird immer durch seinen Nachfolger
+ersetzt, bei nur einem Kind rückt dieses nach), „muenzwurf“ (Nachfolger oder Vorgänger je mit Wahrscheinlichkeit 1/2), „treap“ (Rotieren nach unten; jedes Einfügen bekommt eine frische Priorität).
 Gemessen wird die mittlere Tiefe (Wurzel = 0) nach r Runden; Referenz ist der exakte Zufallsbaum 2 (1 + 1/n) H_n - 4.
 Der Treap bleibt per Konstruktion ein Zufallsbaum (Form = Cartesian Tree zufälliger Prioritäten): das ist kein Messbefund, sondern die Kontrolle der Messung.
-Bekannt aus der Literatur (Eppinger 1983, Culberson 1985; hier nur Lesestufe G): Löschen mit fester Regel verändert die Verteilung. Hier wird nur gemessen."""
+Bekannt aus der Literatur (Culberson und Evans 1994, Einleitung gelesen; die dort genannten älteren Messungen nicht): Löschen mit fester Regel verändert die Verteilung. Hier wird nur gemessen."""
 
 from sbg_exact import random_mean_depth
 from sbg_rng import SplitMix64

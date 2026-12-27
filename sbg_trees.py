@@ -198,13 +198,13 @@ class Tree:
 
 
 class NaiveTree(Tree):
-    """Einfügen ohne jeden Ausgleich; Löschen nach Hibbard (Nachfolger, Vorgänger oder Münzwurf)."""
+    """Einfügen ohne jeden Ausgleich; Löschen nach Hibbard mit Knuths Änderung (Nachfolger, Vorgänger oder Münzwurf; ein einziges Kind rückt nach)."""
 
     def insert(self, k):
         return self.attach(k)[1]
 
     def delete(self, k, mode, rng=None):
-        """Hibbard-Löschen. mode „nachfolger“: ein Knoten mit zwei Kindern wird immer durch seinen Nachfolger ersetzt; „vorgaenger“: immer durch den Vorgänger;
+        """Hibbard-Löschen mit Knuths Änderung. mode „nachfolger“: ein Knoten mit zwei Kindern wird immer durch seinen Nachfolger ersetzt; „vorgaenger“: immer durch den Vorgänger;
         „muenzwurf“: Nachfolger oder Vorgänger je mit Wahrscheinlichkeit 1/2 (braucht rng). Rückgabe: Vergleiche der Suche."""
         x, c = self.find(k)
         if x == -1:

@@ -32,7 +32,7 @@ ZUFALLSBAUM_MARKDOWN = """
 | gleichverteilter beschrifteter Baum | gleiche Wahrscheinlichkeit für jeden der n^(n−2) Bäume (Prüfer-Code) | √n (Nachbardemo, hier nicht gemessen) |
 | zufälliger rekursiver Baum | jeder neue Knoten hängt an einem gleichverteilt gewählten früheren | e·ln n (Pittel 1994; Kurzfassung gelesen, hier nicht gemessen) |
 | bedingter Galton–Watson-Baum | Verzweigungsprozess, bedingt auf n Knoten | von der Nachkommenverteilung abhängig (Nachbardemo) |
-| **Suchbaum aus zufälliger Einfügefolge (diese Demo)** | n! gleich wahrscheinliche Reihenfolgen, Schlüssel eingefügt wie oben | α·ln n − β·ln ln n + O(1) mit α = 4,311 und β = 1,953 (Devroye und Reed; Lesestufe S: Suchtreffer, nicht am Original gelesen); **hier exakt gerechnet** |
+| **Suchbaum aus zufälliger Einfügefolge (diese Demo)** | n! gleich wahrscheinliche Reihenfolgen, Schlüssel eingefügt wie oben | α·ln n − β·ln ln n + O(1) mit α = 4,311 und β = 1,953 (Devroye 1987; Reed, zitiert nach Morin); **hier exakt gerechnet** |
 """
 
 ASSUMPTIONS_MARKDOWN = """
@@ -87,7 +87,7 @@ $$N(0) = 1,\quad N(1) = 2,\quad N(h) = N(h-1) + N(h-2) + 1,$$
 
 die größte Höhe bei $n$ Knoten ist das größte $h$ mit $N(h) \le n$. Bei aufsteigender Einfügefolge zählt die Demo $n - \lfloor\log_2 n\rfloor - 1$ Rotationen (für n bis 512 gemessen, nicht bewiesen).
 
-**Rot-Schwarz-Baum.** Aus der Literatur (Lesestufe G, hier nur an Instanzen geprüft): die Höhe in Kanten der Knoten ist höchstens $2\log_2(n+1) - 1$.
+**Rot-Schwarz-Baum.** Aus der Literatur (Demaine und Leiserson, MIT 6.046J, Vorlesung 10; hier nur an Instanzen geprüft): die Höhe in Kanten der Knoten ist höchstens $2\log_2(n+1) - 1$.
 
 **Splay-Baum.** Mit dem Potential $\Phi = \sum_x \log_2 s_x$ gilt für einen Zugriff auf $x$ (Sleator und Tarjan 1985; die Demo prüft es an Zugriffen)
 
@@ -101,9 +101,9 @@ $$e(i,j) = \sum_{l=i}^{j} w_l + \min_{i \le r \le j}\bigl(e(i,r-1) + e(r+1,j)\bi
 
 Die Wurzelmonotonie $r(i,j-1) \le r(i,j) \le r(i+1,j)$ macht das DP quadratisch; die Demo nutzt es nur als Wahrheit und Maßstab.
 
-**Literatur** (Lesestufe: Zusammenfassung oder Suchtreffer, nicht am Original gelesen): Knuth, *Optimum binary search trees*, Acta Informatica 1971; Sleator und Tarjan, *Self-adjusting binary search trees*, JACM 1985; Seidel und Aragon,
-*Randomized search trees*, Algorithmica 1996; Cormen, Leiserson, Rivest und Stein, *Introduction to Algorithms*; Okasaki, *Red-black trees in a functional setting*, J. Functional Programming 1999; Devroye und Reed zur Höhe zufälliger
-Suchbäume; Eppinger 1983 und Culberson 1985 zum Löschen. Die Konstanten und Schranken werden hier nur an Instanzen geprüft, nicht bewiesen.
+**Literatur.** An den einschlägigen Stellen gelesen: Sleator und Tarjan, *Self-adjusting binary search trees*, JACM 1985; Seidel und Aragon, *Randomized search trees*, Algorithmica 1996; Okasaki, *Red-black trees in a functional setting*,
+J. Functional Programming 1999; Devroye, Acta Informatica 1987 (Höhe zufälliger Suchbäume); Morin, *Open Data Structures* (dort auch Reed zur Höhe); Demaine und Leiserson, MIT 6.046J, Vorlesung 10; Culberson und Evans 1994 (Löschen).
+Nicht gelesen: Knuth, *Optimum binary search trees*, Acta Informatica 1971; Cormen, Leiserson, Rivest und Stein, *Introduction to Algorithms*; Eppinger 1983 und Culberson 1985. Die Konstanten und Schranken werden hier nur an Instanzen geprüft, nicht bewiesen.
 """
 
 EXP1_CAPTION = (
